@@ -1,0 +1,408 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>A Live Deployment, End to End - Delegation Receipt Standard</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/css/custom.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "navy";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><a href="../quick-start.html">Quick Start</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded affix "><li class="part-title">Explanation</li><li class="chapter-item expanded "><a href="../explanation/what-is-drs.html"><strong aria-hidden="true">1.</strong> What is DRS?</a></li><li class="chapter-item expanded "><a href="../explanation/why-drs-exists.html"><strong aria-hidden="true">2.</strong> Why DRS Exists</a></li><li class="chapter-item expanded "><a href="../explanation/five-actors.html"><strong aria-hidden="true">3.</strong> The Five Actors</a></li><li class="chapter-item expanded "><a href="../explanation/live-deployment.html" class="active"><strong aria-hidden="true">4.</strong> A Live Deployment, End to End</a></li><li class="chapter-item expanded "><a href="../explanation/data-model.html"><strong aria-hidden="true">5.</strong> Data Model</a></li><li class="chapter-item expanded "><a href="../explanation/verification-algorithm.html"><strong aria-hidden="true">6.</strong> Verification Algorithm</a></li><li class="chapter-item expanded "><a href="../explanation/architecture.html"><strong aria-hidden="true">7.</strong> Architecture</a></li><li class="chapter-item expanded "><a href="../explanation/security-model.html"><strong aria-hidden="true">8.</strong> Security Model</a></li><li class="chapter-item expanded "><a href="../explanation/regulatory-alignment.html"><strong aria-hidden="true">9.</strong> Regulatory Alignment</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded affix "><li class="part-title">Tutorials</li><li class="chapter-item expanded "><a href="../tutorials/01-issue-first-delegation.html"><strong aria-hidden="true">10.</strong> Issue Your First Delegation</a></li><li class="chapter-item expanded "><a href="../tutorials/02-verify-a-bundle.html"><strong aria-hidden="true">11.</strong> Verify a Bundle</a></li><li class="chapter-item expanded "><a href="../tutorials/03-end-to-end-trace.html"><strong aria-hidden="true">12.</strong> End-to-End Trace</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded affix "><li class="part-title">How-To Guides</li><li class="chapter-item expanded "><a href="../how-to/builders/no-fork-required.html"><strong aria-hidden="true">13.</strong> You do not need to fork</a></li><li class="chapter-item expanded "><a href="../how-to/builders/choosing-your-path.html"><strong aria-hidden="true">14.</strong> Which part of DRS do I install?</a></li><li class="chapter-item expanded "><a href="../how-to/builders/react-native.html"><strong aria-hidden="true">15.</strong> React Native / Expo integration</a></li><li class="chapter-item expanded "><a href="../how-to/builders/mcp-node.html"><strong aria-hidden="true">16.</strong> MCP server integration (Node)</a></li><li class="chapter-item expanded "><a href="../how-to/builders/a2a-node.html"><strong aria-hidden="true">17.</strong> A2A agent integration (Node)</a></li><li class="chapter-item expanded "><a href="../how-to/builders/node-backend.html"><strong aria-hidden="true">18.</strong> Non-MCP Node backend integration</a></li><li class="chapter-item expanded "><a href="../how-to/builders/rust-core.html"><strong aria-hidden="true">19.</strong> Use drs-core directly (Rust)</a></li><li class="chapter-item expanded "><a href="../how-to/developers/install-sdk.html"><strong aria-hidden="true">20.</strong> Install the SDK</a></li><li class="chapter-item expanded "><a href="../how-to/developers/mcp-middleware.html"><strong aria-hidden="true">21.</strong> MCP Middleware Integration (Go)</a></li><li class="chapter-item expanded "><a href="../how-to/developers/a2a-middleware.html"><strong aria-hidden="true">22.</strong> A2A Middleware Integration (Go)</a></li><li class="chapter-item expanded "><a href="../how-to/developers/human-consent.html"><strong aria-hidden="true">23.</strong> Human Consent Records</a></li><li class="chapter-item expanded "><a href="../how-to/developers/sub-delegation.html"><strong aria-hidden="true">24.</strong> Sub-Delegation</a></li><li class="chapter-item expanded "><a href="../how-to/operators/deploy-drs-verify.html"><strong aria-hidden="true">25.</strong> Deploy drs-verify</a></li><li class="chapter-item expanded "><a href="../how-to/operators/storage-tiers.html"><strong aria-hidden="true">26.</strong> Storage Tiers</a></li><li class="chapter-item expanded "><a href="../how-to/operators/key-management.html"><strong aria-hidden="true">27.</strong> Key Management</a></li><li class="chapter-item expanded "><a href="../how-to/operators/revocation.html"><strong aria-hidden="true">28.</strong> Revocation</a></li><li class="chapter-item expanded "><a href="../how-to/auditors/reconstruct-chain.html"><strong aria-hidden="true">29.</strong> Reconstruct a Chain</a></li><li class="chapter-item expanded "><a href="../how-to/auditors/independent-verify.html"><strong aria-hidden="true">30.</strong> Independent Verification</a></li><li class="chapter-item expanded "><a href="../how-to/auditors/export-eu-ai-act.html"><strong aria-hidden="true">31.</strong> Export for EU AI Act</a></li><li class="chapter-item expanded "><a href="../how-to/auditors/hipaa-evidence.html"><strong aria-hidden="true">32.</strong> HIPAA Audit Evidence</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/dev-setup.html"><strong aria-hidden="true">33.</strong> Dev Setup</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/architecture-deep-dive.html"><strong aria-hidden="true">34.</strong> Architecture Deep Dive</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/testing-standards.html"><strong aria-hidden="true">35.</strong> Testing Standards</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/false-positives.html"><strong aria-hidden="true">36.</strong> False Positives: What We Tried</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/upstream-monitoring.html"><strong aria-hidden="true">37.</strong> Upstream Monitoring</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="../reference/jwt-fields.html"><strong aria-hidden="true">38.</strong> JWT Fields</a></li><li class="chapter-item expanded "><a href="../reference/policy-schema.html"><strong aria-hidden="true">39.</strong> Policy Schema</a></li><li class="chapter-item expanded "><a href="../reference/error-codes.html"><strong aria-hidden="true">40.</strong> Error Codes</a></li><li class="chapter-item expanded "><a href="../reference/cli-commands.html"><strong aria-hidden="true">41.</strong> CLI Commands</a></li><li class="chapter-item expanded "><a href="../reference/api-endpoints.html"><strong aria-hidden="true">42.</strong> API Endpoints</a></li><li class="chapter-item expanded "><a href="../reference/protocol-gate.html"><strong aria-hidden="true">43.</strong> Protocol Gate (MCP, A2A, HTTP)</a></li><li class="chapter-item expanded "><a href="../reference/configuration.html"><strong aria-hidden="true">44.</strong> Configuration</a></li><li class="chapter-item expanded "><a href="../reference/comparison.html"><strong aria-hidden="true">45.</strong> DRS vs Alternatives</a></li><li class="chapter-item expanded "><a href="../reference/roadmap.html"><strong aria-hidden="true">46.</strong> Roadmap</a></li><li class="chapter-item expanded "><a href="../reference/glossary.html"><strong aria-hidden="true">47.</strong> Glossary</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Delegation Receipt Standard</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/OkeyAmy/DRS" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/OkeyAmy/DRS/edit/main/docs-site/src/explanation/live-deployment.md" title="Suggest an edit" aria-label="Suggest an edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="a-live-deployment-end-to-end"><a class="header" href="#a-live-deployment-end-to-end">A Live Deployment, End to End</a></h1>
+<p>This page walks one complete DRS flow through a realistic production
+deployment — every receipt, every check, every actor. Field names, error
+codes, and environment variables are the real ones from the implementation.</p>
+<h2 id="the-setting"><a class="header" href="#the-setting">The setting</a></h2>
+<p>Picture a consumer fintech whose AI assistant already handles support at the
+scale of hundreds of human agents — and can move money: issue refunds, cancel
+orders, adjust payment plans. Every one of those actions is an AI acting on a
+human's behalf. Without DRS, the proof that the human actually asked for it
+is application logs — logs the company itself writes.</p>
+<p>The <a href="./five-actors.html">five actors</a>, mapped onto this deployment:</p>
+<div class="table-wrapper"><table><thead><tr><th>DRS actor</th><th>In this deployment</th></tr></thead><tbody>
+<tr><td>Human principal</td><td>Sarah, a customer asking for a refund</td></tr>
+<tr><td>Agent runtime</td><td>the company's AI assistant</td></tr>
+<tr><td>Developer</td><td>the engineer who integrated <code>@okeyamy/drs-sdk</code> into the assistant</td></tr>
+<tr><td>Tool owner</td><td>the payments team running the <code>refund_order</code> tool server</td></tr>
+<tr><td>Auditor</td><td>a financial regulator's examiner, six months later</td></tr>
+</tbody></table>
+</div>
+<h2 id="step-1--sarah-consents-root-delegation"><a class="header" href="#step-1--sarah-consents-root-delegation">Step 1 — Sarah consents (root delegation)</a></h2>
+<p>Sarah taps <strong>"Yes, process my refund"</strong> in the app. That tap is captured as a
+<code>ConsentRecord</code> (method, timestamp, session ID, hash of the policy she saw,
+locale), and the app mints the root <strong>delegation receipt</strong>:</p>
+<pre><code class="language-ts">import { issueRootDelegation } from "@okeyamy/drs-sdk";
+
+const rootDr = await issueRootDelegation({
+  signingKey: sarahKey,             // Ed25519, held client-side
+  issuerDid: sarahDid,              // did:key:z6Mk...
+  subjectDid: sarahDid,
+  audienceDid: assistantDid,        // the AI assistant's identity
+  cmd: "/mcp/tools/call",
+  policy: {
+    max_cost_usd: 120,              // refund cap — she saw this number
+    allowed_tools: ["refund_order"],
+    write_access: true,
+  },
+  nbf: now,
+  exp: now + 900,                   // valid 15 minutes, then dead
+  rootType: "human",
+  consent: consentRecord,           // required — MISSING_CONSENT without it
+});
+</code></pre>
+<p>The result is a signed JWT whose payload carries <code>drs_root_type: "human"</code> and
+<code>drs_consent</code>. Her consent is <em>inside the signed bytes</em>, not in a log next to
+them.</p>
+<p><strong>Analogy:</strong> a power of attorney with the amount, the specific power, and an
+expiry written on it — not a verbal "yeah, go ahead."</p>
+<h2 id="step-2--the-assistant-delegates-down-sub-delegation"><a class="header" href="#step-2--the-assistant-delegates-down-sub-delegation">Step 2 — The assistant delegates down (sub-delegation)</a></h2>
+<p>The front assistant hands the task to a payments sub-agent. That is a
+<strong>sub-delegation</strong>, and the SDK refuses to mint an illegal one <em>at issuance
+time</em>, before the verifier ever sees it:</p>
+<ul>
+<li>the child <code>cmd</code> must equal or be a sub-path of the parent's —
+otherwise <code>CMD_ESCALATION</code></li>
+<li><code>checkPolicyAttenuation(parent, child)</code> — the sub-agent can receive
+<code>max_cost_usd: 120</code> or less, never 121 — otherwise <code>POLICY_ESCALATION</code></li>
+<li>the child's validity window must sit inside the parent's — otherwise
+<code>TEMPORAL_BOUNDS_VIOLATION</code></li>
+<li><code>prev_dr_hash = sha256(parentJwt)</code> — each receipt cryptographically points
+at its parent</li>
+</ul>
+<p><strong>Analogy:</strong> you can photocopy the power of attorney and hand it to your
+assistant with <em>less</em> authority written on it. Never more. And every copy has
+the original stapled to it.</p>
+<h2 id="step-3--the-tool-call-invocation-bundle"><a class="header" href="#step-3--the-tool-call-invocation-bundle">Step 3 — The tool call (invocation bundle)</a></h2>
+<p>The payments sub-agent actually calls the tool. One SDK call packages
+everything:</p>
+<pre><code class="language-ts">import { createInvocationBundle, serialiseBundle } from "@okeyamy/drs-sdk";
+
+const bundle = await createInvocationBundle({
+  rootReceipt: rootDr,
+  signingKey: subAgentKey,
+  issuerDid: subAgentDid,
+  subjectDid: sarahDid,
+  toolServer: "did:key:z6MkPaymentsToolServer", // which server this is FOR
+  tool: "refund_order",
+  args: { order_id: "ord_8812", amount_usd: 89.99, estimated_cost_usd: 89.99 },
+});
+</code></pre>
+<p>The invocation receipt is a third signed JWT: the exact <code>args</code>, the
+<code>tool_server</code> it is destined for, an <code>iat</code>, and a one-time <code>jti</code>
+(<code>inv:</code> + UUID). The bundle — delegation receipts plus invocation — travels
+base64url-encoded in the <code>X-DRS-Bundle</code> header on the normal HTTP request
+, or in MCP <code>params._meta["xyz.okeyamy.drs/bundle"]</code> for transports with no headers such as stdio. DRS does not transport anything;
+it rides the call you were already making.</p>
+<h2 id="step-4--the-door-tool-server--drs-verify"><a class="header" href="#step-4--the-door-tool-server--drs-verify">Step 4 — The door (tool server + drs-verify)</a></h2>
+<p>The payments team runs its refund service unchanged, with <code>drs-verify</code>
+deployed as a sidecar:</p>
+<pre><code class="language-bash">docker pull ghcr.io/okeyamy/drs-verify
+</code></pre>
+<pre><code class="language-bash">SERVER_IDENTITY=did:key:z6MkPaymentsToolServer  # this server's own identity
+NONCE_STORE_BACKEND=redis                        # multi-replica replay protection
+REDIS_URL=redis://...
+S3_ENDPOINT=s3.amazonaws.com                     # durable evidence store
+S3_BUCKET=payments-drs-evidence                  # created with Object Lock enabled
+S3_ACCESS_KEY=...                                # (and S3_SECRET_KEY)
+S3_OBJECT_LOCK=true                              # WORM: immutable for S3_RETENTION_DAYS (default ~7 years)
+TSA_URL=https://freetsa.org/tsr                  # RFC 3161 timestamping (Tier 3)
+</code></pre>
+<p>Tier 3 (timestamped, immutable evidence) requires the S3 backend with Object
+Lock: the server refuses to boot with <code>TSA_URL</code> set otherwise, and refuses to
+boot if the bucket does not actually have Object Lock enabled. See
+<a href="../how-to/operators/storage-tiers.html">Storage Tiers</a>.</p>
+<p>The gate is fail-closed (<code>gate.Middleware</code> in Go; <code>POST /v1/gate</code> for any
+other language): a tool call with no bundle is refused before the refund
+handler ever runs — <strong>401</strong> on a plain HTTP endpoint, a <strong>403</strong> JSON-RPC error
+on MCP/A2A (MCP clients treat a 401 as an OAuth challenge). With a bundle
+present, the verifier runs the six blocks, cheapest first:</p>
+<div class="table-wrapper"><table><thead><tr><th>Block</th><th>Check</th><th>What dies here</th></tr></thead><tbody>
+<tr><td>A — Completeness</td><td>≤ 16 receipts, invocation present — before any crypto</td><td>CPU-exhaustion chains (<code>CHAIN_TOO_DEEP</code>)</td></tr>
+<tr><td>B — Structural</td><td>linkage, <code>prev_dr_hash</code> / <code>dr_chain</code> hashes match</td><td>spliced or reordered chains</td></tr>
+<tr><td>C — Cryptographic</td><td>every Ed25519 signature, strict; DIDs resolved via LRU cache</td><td>forgery</td></tr>
+<tr><td>D — Policy</td><td>attenuation down the whole chain; <code>estimated_cost_usd</code> ≤ <code>max_cost_usd</code></td><td>escalation — a $500 refund on a $120 grant</td></tr>
+<tr><td>E — Temporal</td><td><code>nbf</code>/<code>exp</code> windows; invocation <code>iat</code> freshness</td><td>expired grants, stale invocations (<code>INVOCATION_STALE</code>)</td></tr>
+<tr><td>F — Revocation</td><td>status list + local revocations</td><td>pulled authority</td></tr>
+</tbody></table>
+</div>
+<p>Plus two checks the blocks alone cannot give you:</p>
+<ul>
+<li><strong>Replay</strong> — the <code>jti</code> has been seen before → <code>REPLAY_DETECTED</code> (409). A
+captured request resent is dead. Redis-backed, so the guarantee holds
+across replicas.</li>
+<li><strong>Binding</strong> — the request body is JCS-compared against the signed
+<code>invocation.args</code>. <code>binding: "mismatch"</code> means the agent signed
+"refund $89.99" but the body says $500. In <code>enforced</code> mode (the default) the
+gate rejects it outright.</li>
+</ul>
+<p>And <code>SERVER_IDENTITY</code>: a bundle minted for the payments server, replayed at
+the invoicing server, fails with <code>TOOL_SERVER_MISMATCH</code>. The check is
+fail-closed even when the variable is unset.</p>
+<p>All checks pass → the handler runs with the <code>VerificationContext</code> (root
+principal, consent record, leaf policy, chain depth) attached to the request
+context. The refund executes. Measured end-to-end overhead for the whole
+gate: ~5.5 ms median (<a href="https://github.com/OkeyAmy/drs-bench">benchmark harness</a>).</p>
+<p><strong>Analogy:</strong> the bank vault does not trust the teller's word. One guard
+counts the pages. One checks the staples. One checks every signature. One
+checks the amount against the power of attorney. One checks the dates. One
+calls the revocation desk. Any hand goes up, the drawer stays shut.</p>
+<h2 id="step-5--something-goes-wrong-revocation"><a class="header" href="#step-5--something-goes-wrong-revocation">Step 5 — Something goes wrong (revocation)</a></h2>
+<p>Sarah calls: "cancel that, my account was compromised." Operations hits
+<code>POST /admin/revoke</code> (bearer <code>DRS_ADMIN_TOKEN</code>; the endpoint answers 503
+unless the token is configured), or flips her bit in the W3C Bitstring
+Status List. Every future bundle carrying her delegation fails Block F
+within the status cache TTL (<code>STATUS_CACHE_TTL_SECS</code>, default 300 s).
+Revocation checks are fail-closed: if the status list index is out of range
+or the source errors, the capability is denied — never waved through.</p>
+<h2 id="step-6--six-months-later-the-auditor"><a class="header" href="#step-6--six-months-later-the-auditor">Step 6 — Six months later (the auditor)</a></h2>
+<p>The regulator asks: <em>prove this refund was authorised.</em> Because <code>STORE_DIR</code>
+and <code>TSA_URL</code> were set, every receipt was stored with an RFC 3161 timestamp
+token — third-party cryptographic proof of <em>when</em> it existed. The examiner
+takes the bundle and verifies it <strong>independently</strong>: signatures against
+public DIDs, chain hashes, the policy arithmetic, the consent record, the
+timestamps. No database access, no trust in the company's logs. The receipt
+proves itself.</p>
+<p>That is the difference from logging. Logs say <em>"we recorded that she said
+yes."</em> DRS says <em>"here are her signed bytes — check them yourself."</em></p>
+<h2 id="what-each-party-actually-integrated"><a class="header" href="#what-each-party-actually-integrated">What each party actually integrated</a></h2>
+<ul>
+<li><strong>App developer:</strong> <code>pnpm add @okeyamy/drs-sdk</code>, three issuance calls,
+consent capture in the UI.</li>
+<li><strong>Tool owner:</strong> one container (<code>ghcr.io/okeyamy/drs-verify</code>, pinned by
+digest), environment variables, and the gate: <code>gate.Middleware</code> in Go, or
+<code>@drs/mcp-server</code> forwarding each request to <code>/v1/gate</code> from Node or any
+other language. No changes to the refund service itself.</li>
+<li><strong>A2A deployments:</strong> the same gate with the <code>A2A</code> adapter.</li>
+<li><strong>drs-core (Rust):</strong> deliberately <em>not</em> deployed. It is the frozen,
+non-normative algorithm reference — it lacks Block F, replay protection,
+and binding by design. <code>drs-verify</code> is the only production verifier.</li>
+</ul>
+<p>And what DRS deliberately did <strong>not</strong> do here: it did not log Sarah in
+(OAuth and the IDP did), did not carry the message (HTTP/MCP did), did not
+decide what <code>refund_order</code> means (the payments team did). It answers one
+question, cryptographically: <strong>was this exact action authorised by this
+human, within these limits, right now — prove it.</strong></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../explanation/five-actors.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../explanation/data-model.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../explanation/five-actors.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../explanation/data-model.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>

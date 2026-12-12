@@ -1,0 +1,331 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Protocol Gate (MCP, A2A, HTTP) - Delegation Receipt Standard</title>
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="../highlight.css">
+        <link rel="stylesheet" href="../tomorrow-night.css">
+        <link rel="stylesheet" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/css/custom.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "../";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "navy";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="../introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><a href="../quick-start.html">Quick Start</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded affix "><li class="part-title">Explanation</li><li class="chapter-item expanded "><a href="../explanation/what-is-drs.html"><strong aria-hidden="true">1.</strong> What is DRS?</a></li><li class="chapter-item expanded "><a href="../explanation/why-drs-exists.html"><strong aria-hidden="true">2.</strong> Why DRS Exists</a></li><li class="chapter-item expanded "><a href="../explanation/five-actors.html"><strong aria-hidden="true">3.</strong> The Five Actors</a></li><li class="chapter-item expanded "><a href="../explanation/live-deployment.html"><strong aria-hidden="true">4.</strong> A Live Deployment, End to End</a></li><li class="chapter-item expanded "><a href="../explanation/data-model.html"><strong aria-hidden="true">5.</strong> Data Model</a></li><li class="chapter-item expanded "><a href="../explanation/verification-algorithm.html"><strong aria-hidden="true">6.</strong> Verification Algorithm</a></li><li class="chapter-item expanded "><a href="../explanation/architecture.html"><strong aria-hidden="true">7.</strong> Architecture</a></li><li class="chapter-item expanded "><a href="../explanation/security-model.html"><strong aria-hidden="true">8.</strong> Security Model</a></li><li class="chapter-item expanded "><a href="../explanation/regulatory-alignment.html"><strong aria-hidden="true">9.</strong> Regulatory Alignment</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded affix "><li class="part-title">Tutorials</li><li class="chapter-item expanded "><a href="../tutorials/01-issue-first-delegation.html"><strong aria-hidden="true">10.</strong> Issue Your First Delegation</a></li><li class="chapter-item expanded "><a href="../tutorials/02-verify-a-bundle.html"><strong aria-hidden="true">11.</strong> Verify a Bundle</a></li><li class="chapter-item expanded "><a href="../tutorials/03-end-to-end-trace.html"><strong aria-hidden="true">12.</strong> End-to-End Trace</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded affix "><li class="part-title">How-To Guides</li><li class="chapter-item expanded "><a href="../how-to/builders/no-fork-required.html"><strong aria-hidden="true">13.</strong> You do not need to fork</a></li><li class="chapter-item expanded "><a href="../how-to/builders/choosing-your-path.html"><strong aria-hidden="true">14.</strong> Which part of DRS do I install?</a></li><li class="chapter-item expanded "><a href="../how-to/builders/react-native.html"><strong aria-hidden="true">15.</strong> React Native / Expo integration</a></li><li class="chapter-item expanded "><a href="../how-to/builders/mcp-node.html"><strong aria-hidden="true">16.</strong> MCP server integration (Node)</a></li><li class="chapter-item expanded "><a href="../how-to/builders/a2a-node.html"><strong aria-hidden="true">17.</strong> A2A agent integration (Node)</a></li><li class="chapter-item expanded "><a href="../how-to/builders/node-backend.html"><strong aria-hidden="true">18.</strong> Non-MCP Node backend integration</a></li><li class="chapter-item expanded "><a href="../how-to/builders/rust-core.html"><strong aria-hidden="true">19.</strong> Use drs-core directly (Rust)</a></li><li class="chapter-item expanded "><a href="../how-to/developers/install-sdk.html"><strong aria-hidden="true">20.</strong> Install the SDK</a></li><li class="chapter-item expanded "><a href="../how-to/developers/mcp-middleware.html"><strong aria-hidden="true">21.</strong> MCP Middleware Integration (Go)</a></li><li class="chapter-item expanded "><a href="../how-to/developers/a2a-middleware.html"><strong aria-hidden="true">22.</strong> A2A Middleware Integration (Go)</a></li><li class="chapter-item expanded "><a href="../how-to/developers/human-consent.html"><strong aria-hidden="true">23.</strong> Human Consent Records</a></li><li class="chapter-item expanded "><a href="../how-to/developers/sub-delegation.html"><strong aria-hidden="true">24.</strong> Sub-Delegation</a></li><li class="chapter-item expanded "><a href="../how-to/operators/deploy-drs-verify.html"><strong aria-hidden="true">25.</strong> Deploy drs-verify</a></li><li class="chapter-item expanded "><a href="../how-to/operators/storage-tiers.html"><strong aria-hidden="true">26.</strong> Storage Tiers</a></li><li class="chapter-item expanded "><a href="../how-to/operators/key-management.html"><strong aria-hidden="true">27.</strong> Key Management</a></li><li class="chapter-item expanded "><a href="../how-to/operators/revocation.html"><strong aria-hidden="true">28.</strong> Revocation</a></li><li class="chapter-item expanded "><a href="../how-to/auditors/reconstruct-chain.html"><strong aria-hidden="true">29.</strong> Reconstruct a Chain</a></li><li class="chapter-item expanded "><a href="../how-to/auditors/independent-verify.html"><strong aria-hidden="true">30.</strong> Independent Verification</a></li><li class="chapter-item expanded "><a href="../how-to/auditors/export-eu-ai-act.html"><strong aria-hidden="true">31.</strong> Export for EU AI Act</a></li><li class="chapter-item expanded "><a href="../how-to/auditors/hipaa-evidence.html"><strong aria-hidden="true">32.</strong> HIPAA Audit Evidence</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/dev-setup.html"><strong aria-hidden="true">33.</strong> Dev Setup</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/architecture-deep-dive.html"><strong aria-hidden="true">34.</strong> Architecture Deep Dive</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/testing-standards.html"><strong aria-hidden="true">35.</strong> Testing Standards</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/false-positives.html"><strong aria-hidden="true">36.</strong> False Positives: What We Tried</a></li><li class="chapter-item expanded "><a href="../how-to/contributors/upstream-monitoring.html"><strong aria-hidden="true">37.</strong> Upstream Monitoring</a></li><li class="chapter-item expanded affix "><li class="spacer"></li><li class="chapter-item expanded affix "><li class="part-title">Reference</li><li class="chapter-item expanded "><a href="../reference/jwt-fields.html"><strong aria-hidden="true">38.</strong> JWT Fields</a></li><li class="chapter-item expanded "><a href="../reference/policy-schema.html"><strong aria-hidden="true">39.</strong> Policy Schema</a></li><li class="chapter-item expanded "><a href="../reference/error-codes.html"><strong aria-hidden="true">40.</strong> Error Codes</a></li><li class="chapter-item expanded "><a href="../reference/cli-commands.html"><strong aria-hidden="true">41.</strong> CLI Commands</a></li><li class="chapter-item expanded "><a href="../reference/api-endpoints.html"><strong aria-hidden="true">42.</strong> API Endpoints</a></li><li class="chapter-item expanded "><a href="../reference/protocol-gate.html" class="active"><strong aria-hidden="true">43.</strong> Protocol Gate (MCP, A2A, HTTP)</a></li><li class="chapter-item expanded "><a href="../reference/configuration.html"><strong aria-hidden="true">44.</strong> Configuration</a></li><li class="chapter-item expanded "><a href="../reference/comparison.html"><strong aria-hidden="true">45.</strong> DRS vs Alternatives</a></li><li class="chapter-item expanded "><a href="../reference/roadmap.html"><strong aria-hidden="true">46.</strong> Roadmap</a></li><li class="chapter-item expanded "><a href="../reference/glossary.html"><strong aria-hidden="true">47.</strong> Glossary</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Delegation Receipt Standard</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/OkeyAmy/DRS" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/OkeyAmy/DRS/edit/main/docs-site/src/reference/protocol-gate.md" title="Suggest an edit" aria-label="Suggest an edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="drs-protocol-gate--mcp-a2a-and-plain-http-enforcement"><a class="header" href="#drs-protocol-gate--mcp-a2a-and-plain-http-enforcement">DRS Protocol Gate — MCP, A2A and plain HTTP enforcement</a></h1>
+<p>This page is the normative contract for <code>drs-verify/pkg/gate</code> and the <code>POST /v1/gate</code> endpoint.
+Tests across the repository cite it by section.</p>
+<p>Supersedes: <code>pkg/middleware/mcp.go</code>, <code>pkg/middleware/a2a.go</code>, the TS <code>drsMcpMiddleware</code> /
+<code>createDrsHttpMiddleware</code> protocol logic.</p>
+<h2 id="why"><a class="header" href="#why">Why</a></h2>
+<p>A real-wire audit on 2026-10-01 (official MCP SDK 1.31 / 2.2 in both protocol eras, Go MCP
+SDK 1.8.0, <code>@a2a-js/sdk</code> 1.3.0) found that the verifier core worked unchanged in every era, but
+every protocol edge except one was broken:</p>
+<ul>
+<li>Go <code>MCPMiddleware</code> compared the whole JSON-RPC envelope to the signed args: signed calls were
+rejected, unsigned calls passed in optional mode, enforced mode blocked the handshake.</li>
+<li>The Node header gate and the documented gate locked official MCP clients out at <code>initialize</code>.</li>
+<li>The shipped <code>DrsTransportWrapper</code> was not an MCP <code>Transport</code> (no <code>start</code>).</li>
+<li>A2A could only pass with an empty policy.</li>
+<li>A 401 from DRS is read by 2026-07-28 clients as an OAuth challenge.</li>
+<li>Binding-mode typos failed open; integers above 2^53 collided after canonicalisation.</li>
+</ul>
+<h2 id="design"><a class="header" href="#design">Design</a></h2>
+<p>All protocol knowledge lives in one Go package, <code>drs-verify/pkg/gate</code>:</p>
+<pre><code>request ─► Adapter.Extract ─► Call{Bundle, Cmd, Args, ID} ─► Decide:
+                                                               verify.Chain
+                                                               → Cmd check
+                                                               → binding (JCS, I-JSON range)
+                                                               → nonce commit (only if all above pass)
+                                                             ─► Decision{Allow, Status, Body, Context}
+</code></pre>
+<p>The same <code>Decide</code> backs the Go <code>gate.Middleware</code> and the <code>POST /v1/gate</code> endpoint used by
+out-of-process gates (Node, stdio). TS packages hold no protocol rules.</p>
+<h3 id="adapters-normative-mapping"><a class="header" href="#adapters-normative-mapping">Adapters (normative mapping)</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>Adapter</th><th>Gated requests</th><th>Signed <code>args</code> must equal</th><th>Required <code>invocation.cmd</code></th></tr></thead><tbody>
+<tr><td><code>http</code></td><td>every request</td><td>the request body</td><td>any</td></tr>
+<tr><td><code>mcp</code></td><td>JSON-RPC <code>tools/call</code> only</td><td><code>params.arguments</code> ∪ <code>{"tool": params.name}</code></td><td><code>/mcp/tools/call</code></td></tr>
+<tr><td><code>a2a</code></td><td>every JSON-RPC method</td><td><code>params</code> ∪ <code>{"tool": method}</code></td><td><code>/a2a/&lt;method&gt;</code></td></tr>
+</tbody></table>
+</div>
+<p>MCP traffic that is not <code>tools/call</code> (initialize, server/discover, list calls, notifications)
+passes through untouched. For <code>mcp</code> and <code>a2a</code>, GET, DELETE, HEAD and OPTIONS pass (they carry no
+tool action); POST is gated; any other method is refused with 405 <code>METHOD_NOT_ALLOWED</code>.</p>
+<h3 id="bundle-carriers"><a class="header" href="#bundle-carriers">Bundle carriers</a></h3>
+<ul>
+<li>HTTP header <code>X-DRS-Bundle</code> (base64url JSON bundle) — all adapters.</li>
+<li><code>params._meta["xyz.okeyamy.drs/bundle"]</code> — MCP (works on stdio, which has no headers).</li>
+<li>Both carriers with different values → <code>MULTIPLE_BUNDLES</code>.</li>
+</ul>
+<h3 id="error-contract"><a class="header" href="#error-contract">Error contract</a></h3>
+<p>JSON-RPC adapters answer with a JSON-RPC error echoing the request <code>id</code>, code <code>-32010</code>,
+<code>error.data.code</code> = one of the codes below. A missing bundle is <strong>403, never 401</strong> on MCP/A2A
+(MCP clients treat 401 as an OAuth challenge). Plain HTTP keeps 401 for a missing bundle.</p>
+<div class="table-wrapper"><table><thead><tr><th>Code</th><th>HTTP</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>MISSING_BUNDLE</code></td><td>403 (http: 401)</td><td>gated request without a bundle</td></tr>
+<tr><td><code>MALFORMED_BUNDLE</code></td><td>400</td><td>not base64url JSON / wrong carrier type</td></tr>
+<tr><td><code>MULTIPLE_BUNDLES</code></td><td>400</td><td>repeated header or conflicting carriers</td></tr>
+<tr><td>chain codes (<code>POLICY_VIOLATION</code>, …)</td><td>403</td><td><code>verify.Chain</code> refused the chain</td></tr>
+<tr><td><code>CMD_MISMATCH</code></td><td>403</td><td>invocation scoped to another protocol/method</td></tr>
+<tr><td><code>BINDING_MISMATCH</code></td><td>403</td><td>executed args ≠ signed args (incl. integers outside I-JSON range)</td></tr>
+<tr><td><code>REPLAY_DETECTED</code></td><td>409</td><td>jti already consumed</td></tr>
+<tr><td><code>NONCE_STORE_UNAVAILABLE</code></td><td>503</td><td>replay store failure</td></tr>
+<tr><td><code>HEADER_MISMATCH</code></td><td>400</td><td><code>Mcp-Method</code> / <code>Mcp-Name</code> disagree with the body</td></tr>
+<tr><td><code>RESERVED_ARGUMENT</code></td><td>400</td><td>caller argument named <code>tool</code></td></tr>
+<tr><td><code>BATCH_NOT_SUPPORTED</code></td><td>400</td><td>JSON-RPC batch array</td></tr>
+<tr><td><code>INVALID_JSONRPC</code> / <code>INVALID_TOOL_CALL</code> / <code>INVALID_PARAMS</code></td><td>400</td><td>malformed message</td></tr>
+<tr><td><code>BODY_TOO_LARGE</code></td><td>413</td><td>body &gt; 64 KiB</td></tr>
+<tr><td><code>METHOD_NOT_ALLOWED</code></td><td>405</td><td>MCP/A2A request with a method other than POST, GET, DELETE, HEAD, OPTIONS</td></tr>
+<tr><td><code>MISSING_JTI</code></td><td>400</td><td>Invocation carries no <code>jti</code>, so replay protection cannot apply</td></tr>
+<tr><td><code>VERIFICATION_FAILED</code></td><td>403</td><td>Chain refused without a more specific code (normally the chain error code is returned instead)</td></tr>
+<tr><td><code>BODY_READ_ERROR</code></td><td>400</td><td>Request body could not be read</td></tr>
+<tr><td><code>BAD_REQUEST</code></td><td>400</td><td>Adapter rejected the request for a reason not covered above</td></tr>
+<tr><td><code>INVALID_GATE_REQUEST</code></td><td>400</td><td><code>POST /v1/gate</code> envelope is not valid JSON or is missing fields</td></tr>
+<tr><td><code>UNKNOWN_PROTOCOL</code></td><td>400</td><td><code>POST /v1/gate</code> <code>protocol</code> is not <code>http</code>, <code>mcp</code> or <code>a2a</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="numbers"><a class="header" href="#numbers">Numbers</a></h3>
+<p>Any JSON number (integer, decimal or exponent notation) with magnitude above 2^53−1 is refused
+(<code>BINDING_MISMATCH</code>, I-JSON range, RFC 7493 §2.2): beyond it distinct numbers round to the same
+double and would compare equal after JCS. Fractional differences below double precision
+(e.g. <code>0.1</code> vs <code>0.10000000000000001</code>) still compare equal and are out of scope.</p>
+<h3 id="rate-limiting"><a class="header" href="#rate-limiting">Rate limiting</a></h3>
+<p>Node/stdio gates call <code>/v1/gate</code> for every request, including handshakes, from one host. All of
+that traffic shares the sidecar's per-IP bucket — raise <code>RATE_LIMIT_PER_IP</code> for sidecar
+deployments accordingly.</p>
+<h3 id="ordering"><a class="header" href="#ordering">Ordering</a></h3>
+<p>The nonce is committed last. A binding mismatch therefore never burns a jti, and an honest retry
+of the same signed call still succeeds.</p>
+<h3 id="verify-changes"><a class="header" href="#verify-changes"><code>/verify</code> changes</a></h3>
+<ul>
+<li><code>DRS_REQUIRE_BINDING</code> (default <code>true</code>): a request without <code>body</code> returns <code>valid:false</code>,
+<code>BINDING_REQUIRED</code>. A body mismatch returns <code>valid:false</code>, <code>BINDING_MISMATCH</code>, <code>binding:"mismatch"</code>.</li>
+<li>The nonce is committed only after binding passes.</li>
+<li>Set <code>DRS_REQUIRE_BINDING=false</code> to restore chain-only verification (nonce still committed).</li>
+</ul>
+<h3 id="configuration-safety"><a class="header" href="#configuration-safety">Configuration safety</a></h3>
+<p><code>binding.ParseMode</code> rejects unknown strings; <code>gate.NewConfig</code> rejects a nil nonce checker.
+<code>verify.NewDefaultDeps(serverIdentity)</code> builds embedded-verifier dependencies.</p>
+<h2 id="not-covered"><a class="header" href="#not-covered">Not covered</a></h2>
+<p>A2A REST/gRPC bindings (use the JSON-RPC binding), MCP methods other than <code>tools/call</code>
+(resources/read, prompts/get pass through ungated).</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../reference/api-endpoints.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../reference/configuration.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../reference/api-endpoints.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../reference/configuration.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+    </div>
+    </body>
+</html>
