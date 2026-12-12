@@ -15,7 +15,7 @@
     "@drs/mcp-server": "workspace:*",
     "@modelcontextprotocol/client": "2.2.0",
     "@modelcontextprotocol/node": "2.1.0",
-    "@modelcontextprotocol/server": "2.2.0",
+    "@modelcontextprotocol/server": "2.3.0",
     "@okeyamy/drs-sdk": "workspace:*",
     "express": "5.2.1",
     "mcp-sdk-v1": "npm:@modelcontextprotocol/sdk@1.31.0",
