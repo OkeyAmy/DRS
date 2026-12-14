@@ -34,7 +34,7 @@
     "verification"
   ],
   "devDependencies": {
-    "@types/node": "^25.6.0",
+    "@types/node": "^26.6.12",
     "prettier": "^3.8.3",
     "typescript": "^6.0.3",
     "vite": "^6.4.3",
